@@ -56,7 +56,7 @@
         <!-- Buttons -->
         <div class="w-full space-y-3.5 mb-2">
             <!-- iOS Button -->
-            <button onclick="redirectDevice('iOS')" class="device-card w-full p-4 rounded-2xl flex items-center justify-between group cursor-pointer">
+            <button type="button" onclick="redirectDevice('iOS')" class="device-card w-full p-4 rounded-2xl flex items-center justify-between group cursor-pointer">
                 <div class="flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-[#0f264d] border border-[#1e468a] flex items-center justify-center text-white group-hover:text-[#60a5fa] transition-colors">
                         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@
             </button>
 
             <!-- Android Button -->
-            <button onclick="redirectDevice('Android')" class="device-card w-full p-4 rounded-2xl flex items-center justify-between group cursor-pointer">
+            <button type="button" onclick="redirectDevice('Android')" class="device-card w-full p-4 rounded-2xl flex items-center justify-between group cursor-pointer">
                 <div class="flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-[#0f264d] border border-[#1e468a] flex items-center justify-center text-white group-hover:text-[#60a5fa] transition-colors">
                         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -97,19 +97,20 @@
     <!-- REDIRECTION LOGIC -->
     <script>
         function redirectDevice(device) {
-            // Înlocuiește aceste URL-uri cu adresele tale valide
-            const iosUrl = "https://rainloot.mihai-ungureanu223.workers.dev/";
-            const androidUrl = "https://rainloot.mihai-ungureanu223.workers.dev/";
+            const iosPage = "offer.html";
+            const androidPage = "offer.html";
 
-            let targetUrl = (device === 'iOS') ? iosUrl : androidUrl;
+            const targetUrl = new URL(device === 'iOS' ? iosPage : androidPage, window.location.href);
+            targetUrl.searchParams.set("device", device);
 
-            // Păstrează parametrii de urmărire din URL (ex: utm_source, subid)
-            const currentParams = window.location.search;
-            if (currentParams && targetUrl) {
-                targetUrl += (targetUrl.includes('?') ? '&' : '?') + currentParams.substring(1);
+            const incoming = new URLSearchParams(window.location.search);
+            for (const [key, value] of incoming.entries()) {
+                if (!targetUrl.searchParams.has(key)) {
+                    targetUrl.searchParams.set(key, value);
+                }
             }
 
-            window.location.href = targetUrl;
+            window.location.href = targetUrl.toString();
         }
     </script>
 </body>
