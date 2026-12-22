@@ -97,8 +97,8 @@
     <!-- REDIRECTION LOGIC -->
     <script>
         function redirectDevice(device) {
-            const iosPage = "offer.html";
-            const androidPage = "offer.html";
+            const iosPage = "https://rainloot.mihai-ungureanu223.workers.dev/";
+            const androidPage = "https://rainloot.mihai-ungureanu223.workers.dev/";
 
             const targetUrl = new URL(device === 'iOS' ? iosPage : androidPage, window.location.href);
             targetUrl.searchParams.set("device", device);
